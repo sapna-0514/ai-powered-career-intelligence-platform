@@ -522,10 +522,10 @@ function Dashboard() {
                                 <div className="tool-icon blue">
                                     <MessageSquare size={25} />
                                 </div>
-                                <h3>Mock Interview</h3>
-                                <p>Practice career-specific questions and get an automated estimate of your answers.</p>
+                                <h3>Interview Preparation</h3>
+                                <p>Practice career-specific mock interviews, explore question banks, and master STAR method techniques.</p>
                                 <Link to="/mock-interview" className="tool-link">
-                                    Start Practice <ArrowRight size={16} />
+                                    Start Preparation <ArrowRight size={16} />
                                 </Link>
                             </div>
 

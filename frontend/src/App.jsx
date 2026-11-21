@@ -20,6 +20,7 @@ import Certificates from "./pages/Certificates";
 import PlacementDrives from "./pages/PlacementDrives";
 import HelpSupport from "./pages/HelpSupport";
 import Settings from "./pages/Settings";
+import Notifications from "./pages/Notifications";
 import { navigationItems } from "./config/navigation";
 
 function App() {
@@ -63,10 +64,13 @@ function App() {
                         <Route path="/skill-analysis" element={<SkillAnalysis />} />
                         <Route path="/learning-path" element={<LearningPath />} />
                         <Route path="/mock-interview" element={<MockInterview />} />
+                        <Route path="/interview-preparation" element={<MockInterview />} />
+                        <Route path="/interview-prep" element={<MockInterview />} />
                         <Route path="/job-recommendations" element={<JobRecommendations />} />
                         <Route path="/assessments" element={<Assessments />} />
                         <Route path="/certificates" element={<Certificates />} />
                         <Route path="/placement-drives" element={<PlacementDrives />} />
+                        <Route path="/notifications" element={<Notifications />} />
                         <Route path="/help" element={<HelpSupport />} />
                         <Route path="/settings" element={<Settings />} />
 

@@ -1,6 +1,6 @@
 import {
     LayoutDashboard, Target, Network, BookOpenCheck, FileText, SquareUser,
-    Waypoints, BriefcaseBusiness, ClipboardList, Award, Settings, LifeBuoy
+    Waypoints, BriefcaseBusiness, ClipboardList, Award, Settings, LifeBuoy, Bell
 } from "lucide-react";
 
 // Single source of truth for the sidebar AND the placeholder routes.
@@ -23,9 +23,9 @@ export const navigationItems = [
     },
     { label: "Resume Analyzer", path: "/resume-analyzer", icon: FileText },
     {
-        label: "Mock Interview", path: "/mock-interview", icon: SquareUser,
-        description: "Practise interviews with AI-generated questions and feedback.",
-        features: ["Role-based question sets", "Answer scoring", "Improvement tips"]
+        label: "Interview Preparation", path: "/mock-interview", icon: SquareUser,
+        description: "Practise interviews with AI-generated questions, voice responses, and preparation guides.",
+        features: ["Role-based question sets", "Question bank & STAR guide", "Speech & text answer scoring"]
     },
     {
         label: "Job Recommendations", path: "/job-recommendations", icon: Waypoints,
@@ -46,6 +46,11 @@ export const navigationItems = [
         label: "Certificates", path: "/certificates", icon: Award,
         description: "Store and showcase your certifications in one place.",
         features: ["Upload certificates", "Verification status", "Downloadable portfolio"]
+    },
+    {
+        label: "Notifications", path: "/notifications", icon: Bell,
+        description: "Review system updates, assessment reminders, and drive alerts.",
+        features: ["Unread alerts", "Profile reminders", "Placement drive notices"]
     },
     { label: "Settings", path: "/settings", icon: Settings },
     {

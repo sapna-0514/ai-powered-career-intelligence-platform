@@ -7,11 +7,13 @@ const {
   finishInterview,
   getHistory,
   getInterview,
+  getQuestionBank,
 } = require("../controllers/interviewController");
 
 router.post("/start", protect, startInterview);
 router.post("/:id/answer", protect, submitAnswer);
 router.post("/:id/finish", protect, finishInterview);
+router.get("/questions/bank", protect, getQuestionBank);
 router.get("/", protect, getHistory);
 router.get("/:id", protect, getInterview);
 

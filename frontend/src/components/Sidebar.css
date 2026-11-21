@@ -69,6 +69,31 @@
     background: linear-gradient(90deg, #4338ca, #6d4df2);
     box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
 }
+.ci-badge {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+.ci-collapsed .ci-badge {
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    min-width: 14px;
+    height: 14px;
+    padding: 0 3px;
+    font-size: 9px;
+}
 .ci-logout { margin-top: 8px; color: #f1a3a3; }
 .ci-logout:hover { background: rgba(239, 68, 68, 0.15); color: #fecaca; }
 

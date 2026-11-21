@@ -3285,9 +3285,61 @@ a {
 
 .notif-time {
   display: block;
-  margin-top: 4px;
   font-size: 9px;
   color: #627d9b;
+}
+
+.notif-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.notif-action-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #60a5fa;
+  transition: color 0.15s;
+}
+
+.notif-item:hover .notif-action-tag {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+.notif-footer {
+  padding: 10px 14px;
+  border-top: 1px solid rgba(148, 170, 205, 0.12);
+  background: rgba(13, 31, 56, 0.95);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.notif-view-all-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.notif-view-all-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .notif-remove {

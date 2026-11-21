@@ -62,10 +62,31 @@ exports.startInterview = async (req, res) => {
     if (!career) return res.status(404).json({ message: "Career not found" });
 
     const trackNames = resolveTracks(career);
-    const specificPool = trackNames.length
+    let specificPool = trackNames.length
       ? await InterviewQuestion.find({ track: { $in: trackNames }, active: true }).lean()
       : [];
-    const generalPool = await InterviewQuestion.find({ track: "General", active: true }).lean();
+    let generalPool = await InterviewQuestion.find({ track: "General", active: true }).lean();
+
+    if (!specificPool.length && !generalPool.length) {
+      // Auto-populate from data file if DB has not been seeded yet
+      const { questions: staticQuestions } = require("../data/interviewQuestions");
+      try {
+        const ops = staticQuestions.map((q) => ({
+          updateOne: {
+            filter: { question: q.question },
+            update: { $set: { ...q, active: true } },
+            upsert: true,
+          },
+        }));
+        await InterviewQuestion.bulkWrite(ops);
+        specificPool = trackNames.length
+          ? await InterviewQuestion.find({ track: { $in: trackNames }, active: true }).lean()
+          : [];
+        generalPool = await InterviewQuestion.find({ track: "General", active: true }).lean();
+      } catch (seedErr) {
+        console.warn("On-the-fly seed error:", seedErr.message);
+      }
+    }
 
     let selected = pick(specificPool, difficulty, count);
     if (selected.length < count) {
@@ -220,5 +241,46 @@ exports.getInterview = async (req, res) => {
   } catch (e) {
     console.error("Get interview error:", e.message);
     res.status(500).json({ message: "Failed to load interview" });
+  }
+};
+
+// GET /api/interviews/questions/bank
+exports.getQuestionBank = async (req, res) => {
+  try {
+    const { track, difficulty, type, search } = req.query || {};
+    let query = { active: true };
+    if (track && track !== "All") query.track = track;
+    if (difficulty && difficulty !== "All") query.difficulty = difficulty;
+    if (type && type !== "All") query.type = type;
+
+    let list = await InterviewQuestion.find(query).lean();
+    if (!list.length) {
+      const { questions: staticQs } = require("../data/interviewQuestions");
+      list = staticQs.map((item, idx) => ({ _id: `q_${idx}`, ...item }));
+      if (track && track !== "All") list = list.filter((q) => q.track === track);
+      if (difficulty && difficulty !== "All") list = list.filter((q) => q.difficulty === difficulty);
+      if (type && type !== "All") list = list.filter((q) => q.type === type);
+    }
+
+    if (search && search.trim()) {
+      const s = String(search).trim().toLowerCase();
+      list = list.filter((q) =>
+        q.question.toLowerCase().includes(s) ||
+        (q.modelAnswer && q.modelAnswer.toLowerCase().includes(s)) ||
+        (q.keywords && q.keywords.some((k) => k.toLowerCase().includes(s)))
+      );
+    }
+
+    const tracks = ["Web Development", "Data Science", "Machine Learning", "DevOps", "Cybersecurity", "General"];
+
+    res.json({
+      success: true,
+      total: list.length,
+      tracks,
+      questions: list,
+    });
+  } catch (e) {
+    console.error("Get question bank error:", e.message);
+    res.status(500).json({ message: "Failed to load question bank" });
   }
 };

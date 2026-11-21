@@ -12,6 +12,39 @@ function Sidebar() {
         () => localStorage.getItem(COLLAPSE_KEY) === "true"
     );
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [unreadNotifs, setUnreadNotifs] = useState(() => {
+        try {
+            const raw = localStorage.getItem("ci_notifications");
+            if (raw) {
+                const list = JSON.parse(raw);
+                if (Array.isArray(list)) return list.filter((n) => !n.read).length;
+            }
+        } catch {
+            /* ignore */
+        }
+        return 3;
+    });
+
+    // Sync notification badge count
+    useEffect(() => {
+        const update = () => {
+            try {
+                const raw = localStorage.getItem("ci_notifications");
+                if (raw) {
+                    const list = JSON.parse(raw);
+                    if (Array.isArray(list)) setUnreadNotifs(list.filter((n) => !n.read).length);
+                }
+            } catch {
+                /* ignore */
+            }
+        };
+        window.addEventListener("ci:notifications-updated", update);
+        window.addEventListener("storage", update);
+        return () => {
+            window.removeEventListener("ci:notifications-updated", update);
+            window.removeEventListener("storage", update);
+        };
+    }, []);
 
     // Pages offset their content using this CSS variable.
     useEffect(() => {
@@ -74,6 +107,11 @@ function Sidebar() {
                         >
                             <Icon size={20} />
                             <span className="ci-label">{label}</span>
+                            {label === "Notifications" && unreadNotifs > 0 && (
+                                <span className="ci-badge" title={`${unreadNotifs} unread notifications`}>
+                                    {unreadNotifs > 99 ? "99+" : unreadNotifs}
+                                </span>
+                            )}
                         </NavLink>
                     ))}
                 </nav>

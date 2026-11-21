@@ -1,87 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Bell, CheckCircle2, Info, AlertTriangle, X, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Bell, CheckCircle2, X, Trash2, ArrowRight } from "lucide-react";
+import {
+  loadNotifications,
+  saveNotifications,
+  dispatchNotificationUpdate,
+  timeAgo,
+  typeIcon
+} from "../utils/notifications";
 
-/* ---------- sample / seed notifications ---------- */
-const SEED = [
-  {
-    id: "n1",
-    type: "info",
-    title: "Welcome to CareerInfinity!",
-    message: "Complete your profile to get personalised career recommendations.",
-    time: new Date(Date.now() - 1000 * 60 * 5).toISOString(),
-    read: false,
-  },
-  {
-    id: "n2",
-    type: "success",
-    title: "Profile updated",
-    message: "Your skills and education have been saved successfully.",
-    time: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
-    read: false,
-  },
-  {
-    id: "n3",
-    type: "warning",
-    title: "Resume not uploaded",
-    message: "Upload your resume so we can analyze your skills with AI.",
-    time: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
-    read: false,
-  },
-  {
-    id: "n4",
-    type: "info",
-    title: "New assessment available",
-    message: "A JavaScript skill assessment has been added. Test yourself!",
-    time: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-    read: true,
-  },
-];
-
-const LS_KEY = "ci_notifications";
-
-function loadNotifications() {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {
-    // ignore
-  }
-  return SEED;
-}
-
-function saveNotifications(list) {
-  try {
-    localStorage.setItem(LS_KEY, JSON.stringify(list));
-  } catch {
-    // ignore
-  }
-}
-
-/* ---------- helpers ---------- */
-function timeAgo(iso) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return "Just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  return `${days}d ago`;
-}
-
-function typeIcon(type) {
-  switch (type) {
-    case "success":
-      return <CheckCircle2 size={16} className="notif-icon notif-icon-success" />;
-    case "warning":
-      return <AlertTriangle size={16} className="notif-icon notif-icon-warning" />;
-    default:
-      return <Info size={16} className="notif-icon notif-icon-info" />;
-  }
-}
-
-/* ---------- component ---------- */
 export default function NotificationPanel({ className = "" }) {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [notifications, setNotifications] = useState(loadNotifications);
   const panelRef = useRef(null);
@@ -90,6 +19,23 @@ export default function NotificationPanel({ className = "" }) {
   useEffect(() => {
     saveNotifications(notifications);
   }, [notifications]);
+
+  // Sync when notifications change elsewhere in app
+  useEffect(() => {
+    const handleSync = () => {
+      const latest = loadNotifications();
+      setNotifications((prev) => {
+        if (JSON.stringify(prev) === JSON.stringify(latest)) return prev;
+        return latest;
+      });
+    };
+    window.addEventListener("ci:notifications-updated", handleSync);
+    window.addEventListener("storage", handleSync);
+    return () => {
+      window.removeEventListener("ci:notifications-updated", handleSync);
+      window.removeEventListener("storage", handleSync);
+    };
+  }, []);
 
   // Close on outside click
   useEffect(() => {
@@ -103,24 +49,50 @@ export default function NotificationPanel({ className = "" }) {
 
   const unread = notifications.filter((n) => !n.read).length;
 
-  const markAllRead = () =>
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  const updateList = (nextList) => {
+    saveNotifications(nextList);
+    setNotifications(nextList);
+    dispatchNotificationUpdate();
+  };
 
-  const markRead = (id) =>
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+  const markAllRead = () => {
+    updateList(notifications.map((n) => ({ ...n, read: true })));
+  };
+
+  const markRead = (id) => {
+    updateList(
+      notifications.map((n) => (n.id === id ? { ...n, read: true } : n))
     );
+  };
 
-  const removeOne = (id) =>
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  const removeOne = (id) => {
+    updateList(notifications.filter((n) => n.id !== id));
+  };
 
-  const clearAll = () => setNotifications([]);
+  const clearAll = () => {
+    updateList([]);
+  };
+
+  const handleItemClick = (n) => {
+    markRead(n.id);
+    setOpen(false);
+    if (n.link) {
+      navigate(n.link);
+    }
+  };
+
+  const handleViewAll = () => {
+    setOpen(false);
+    navigate("/notifications");
+  };
 
   return (
     <div className={`notif-wrapper ${className}`.trim()} ref={panelRef}>
       <button
+        type="button"
         className="notification-button"
         title="Notifications"
+        aria-label="Open notifications"
         onClick={() => setOpen((v) => !v)}
       >
         <Bell size={20} />
@@ -134,16 +106,21 @@ export default function NotificationPanel({ className = "" }) {
             <h4>Notifications {unread > 0 && <span className="notif-badge">{unread}</span>}</h4>
             <div className="notif-header-actions">
               {unread > 0 && (
-                <button onClick={markAllRead} title="Mark all as read">
+                <button type="button" onClick={markAllRead} title="Mark all as read">
                   <CheckCircle2 size={14} /> Mark all read
                 </button>
               )}
               {notifications.length > 0 && (
-                <button onClick={clearAll} title="Clear all notifications">
+                <button type="button" onClick={clearAll} title="Clear all notifications">
                   <Trash2 size={14} /> Clear all
                 </button>
               )}
-              <button onClick={() => setOpen(false)} className="notif-close" title="Close">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="notif-close"
+                title="Close"
+              >
                 <X size={16} />
               </button>
             </div>
@@ -161,17 +138,33 @@ export default function NotificationPanel({ className = "" }) {
                 <div
                   key={n.id}
                   className={`notif-item ${n.read ? "notif-read" : "notif-unread"}`}
-                  onClick={() => markRead(n.id)}
+                  onClick={() => handleItemClick(n)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      handleItemClick(n);
+                    }
+                  }}
                 >
                   {typeIcon(n.type)}
                   <div className="notif-body">
                     <strong>{n.title}</strong>
                     <p>{n.message}</p>
-                    <span className="notif-time">{timeAgo(n.time)}</span>
+                    <div className="notif-meta-row">
+                      <span className="notif-time">{timeAgo(n.time)}</span>
+                      {n.actionText && (
+                        <span className="notif-action-tag">
+                          {n.actionText} →
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <button
+                    type="button"
                     className="notif-remove"
                     title="Dismiss"
+                    aria-label="Dismiss notification"
                     onClick={(e) => {
                       e.stopPropagation();
                       removeOne(n.id);
@@ -182,6 +175,17 @@ export default function NotificationPanel({ className = "" }) {
                 </div>
               ))
             )}
+          </div>
+
+          {/* Footer */}
+          <div className="notif-footer">
+            <button
+              type="button"
+              className="notif-view-all-btn"
+              onClick={handleViewAll}
+            >
+              View all notifications <ArrowRight size={14} />
+            </button>
           </div>
         </div>
       )}
