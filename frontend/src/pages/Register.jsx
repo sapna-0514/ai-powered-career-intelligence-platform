@@ -152,7 +152,7 @@ function Register() {
 
                     <div className="login-brand-text">
                         <h1>
-                            <span>Career</span>Cast
+                            <span>Career</span>Inifinity
                         </h1>
 
                         <p>AI Career Intelligence</p>
