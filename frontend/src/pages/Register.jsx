@@ -328,7 +328,7 @@ function Register() {
                             <h2>Create Your Account</h2>
 
                             <p>
-                                Join CareerCast and start your career journey
+                                Join CareerInifinity and start your career journey
                             </p>
 
                         </div>
@@ -576,7 +576,7 @@ function Register() {
 
             <footer className="login-footer" id="contact">
 
-                <p>© 2026 CareerCast. All rights reserved.</p>
+                <p>© 2026 CareerInifinity. All rights reserved.</p>
 
                 <p>Empowering Careers with Artificial Intelligence.</p>
 
