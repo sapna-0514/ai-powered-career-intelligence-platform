@@ -255,7 +255,7 @@ function Login() {
 
                             <h2>Welcome Back</h2>
 
-                            <p>Sign in to your CareerCast account</p>
+                            <p>Sign in to your CareerInifinity account</p>
                         </div>
 
                         <form onSubmit={handleSubmit}>
@@ -408,7 +408,7 @@ function Login() {
             {/* Footer */}
             <footer className="login-footer" id="contact">
 
-                <p>© 2026 CareerCast. All rights reserved.</p>
+                <p>© 2026 CareerInifinity. All rights reserved.</p>
 
                 <p>Empowering Careers with Artificial Intelligence.</p>
 
