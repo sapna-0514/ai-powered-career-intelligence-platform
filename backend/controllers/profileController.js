@@ -99,36 +99,33 @@ const saveProfile = async (req, res) => {
 };
 
 
+
 // GET PROFILE
 const getProfile = async (req, res) => {
-
     try {
-
-        const profile = await Profile.findOne({
+        let profile = await Profile.findOne({
             userId: req.user.id
         });
 
+        // Create an empty profile if one doesn't exist
         if (!profile) {
-
-            return res.status(404).json({
-                message: "Profile not found"
+            profile = await Profile.create({
+                userId: req.user.id
             });
-
         }
 
         res.status(200).json({ profile });
 
     } catch (error) {
-
         console.error("Profile fetch error:", error);
 
         res.status(500).json({
-            message: "Unable to fetch profile"
+            message: "Unable to fetch profile",
+            error: error.message
         });
-
     }
-
 };
+
 
 
 module.exports = {
