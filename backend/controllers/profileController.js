@@ -72,7 +72,7 @@ const saveProfile = async (req, res) => {
             { $set: profileData },
 
             {
-                new: true,
+                returnDocument: "after",
                 upsert: true,
                 runValidators: true,
                 setDefaultsOnInsert: true
