@@ -189,7 +189,7 @@ function Login() {
                             <div className="dashboard-card-header">
 
                                 <div>
-                                    <span>CAREERCAST DASHBOARD</span>
+                                    <span>CareerInifinity DASHBOARD</span>
                                     <h3>Your Career Overview</h3>
                                 </div>
 
