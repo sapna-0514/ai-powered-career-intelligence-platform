@@ -280,16 +280,32 @@ function Dashboard() {
 
                         <NotificationPanel />
 
-                        <div className="topbar-user">
-                            <div className="user-avatar">
-                                <UserRound size={23} />
-                            </div>
+                        
+<Link to="/profile" className="topbar-user">
+    <div className="user-avatar">
+        {profile?.personalInfo?.profilePicture ? (
+            <img
+                src={profile.personalInfo.profilePicture}
+                alt="Profile"
+                className="w-full h-full rounded-full object-cover"
+            />
+        ) : (
+            <span>
+                {(profile?.personalInfo?.fullName || user?.name || "U")
+                    .trim()
+                    .charAt(0)
+                    .toUpperCase()}
+            </span>
+        )}
+    </div>
 
-                            <div className="user-details">
-                                <strong>{user.name}</strong>
-                                <span>{user.role || "Student"}</span>
-                            </div>
-                        </div>
+    <div className="user-details">
+        <strong>
+            {profile?.personalInfo?.fullName?.trim() || user?.name?.trim() || "User"}
+        </strong>
+    </div>
+</Link>
+
                     </div>
                 </header>
 
