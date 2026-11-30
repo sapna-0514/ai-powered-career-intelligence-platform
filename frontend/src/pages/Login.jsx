@@ -111,7 +111,7 @@ function Login() {
                     </div>
 
                     <div className="login-brand-text">
-                        <h1><span>Career</span>Cast</h1>
+                        <h1><span>Career</span>Infinity</h1>
                         <p>AI Career Intelligence</p>
                     </div>
 
