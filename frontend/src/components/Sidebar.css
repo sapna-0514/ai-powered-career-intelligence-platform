@@ -111,3 +111,61 @@
         border: 0; background: rgba(2, 8, 30, 0.6);
     }
 }
+
+
+/* =========================================
+   SIDEBAR - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .ci-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+    border-right: 1px solid #dce4ef;
+}
+
+:root[data-theme="light"] .ci-brand-text h1 {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ci-brand-text p {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ci-nav {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ci-link {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ci-link:hover {
+    background: #e8eef9;
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ci-link.active {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .ci-logout {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ci-logout:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+:root[data-theme="light"] .ci-collapse {
+    background: #ffffff;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ci-mobile-close {
+    color: #334155;
+}
+
+:root[data-theme="light"] .ci-mobile-overlay {
+    background: rgba(15, 23, 42, 0.45);
+}
