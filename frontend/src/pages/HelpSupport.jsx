@@ -449,7 +449,7 @@ export default function HelpSupport() {
     }`;
 
   return (
-    <div className="min-h-screen p-6 md:p-8 text-slate-100">
+    <div className="help-support-page min-h-screen p-6 md:p-8 text-slate-100">
       <div className="mx-auto max-w-4xl space-y-6">
         <header>
           <h1 className="flex items-center gap-2 text-2xl font-bold">
