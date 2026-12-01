@@ -3317,3 +3317,116 @@ a {
     right: -60px;
   }
 }
+
+/* ---------- Theme Toggle Button ---------- */
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-1px);
+}
+
+/* ---------- Light Theme Variables ---------- */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg-main: #f4f7fc;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #edf2fa;
+    --border-color: #dce4ef;
+
+    --text-primary: #17243a;
+    --text-secondary: #64748b;
+
+    --blue: #2563eb;
+    --cyan: #0891b2;
+    --purple: #7c3aed;
+
+    color: var(--text-primary);
+    background: var(--bg-main);
+}
+
+/* ---------- Shared Light Theme ---------- */
+
+:root[data-theme="light"] body {
+    color: var(--text-primary);
+    background: var(--bg-main);
+}
+
+:root[data-theme="light"] .ci-shell,
+:root[data-theme="light"] .dashboard-main {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+:root[data-theme="light"] .dashboard-topbar {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--border-color);
+}
+
+:root[data-theme="light"] .dashboard-sidebar,
+:root[data-theme="light"] .dashboard-panel,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .tool-card {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="light"] .ci-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+    border-right-color: var(--border-color);
+}
+
+:root[data-theme="light"] .ci-brand-text h1 {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ci-brand-text p {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ci-link {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ci-link:hover {
+    background: #e8eef9;
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ci-link.active {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .ci-collapse {
+    background: #ffffff;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .theme-toggle {
+    background: #ffffff;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .theme-toggle:hover {
+    background: #edf2fa;
+}
