@@ -715,3 +715,111 @@
         flex-wrap: wrap;
     }
 }
+
+
+/* =========================================
+   PROFILE PAGE - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .profile-page {
+    background:
+        radial-gradient(circle at 85% 5%, rgba(37, 99, 235, 0.07), transparent 28%),
+        #f4f7fc;
+    color: #17243a;
+}
+
+:root[data-theme="light"] .profile-page-heading,
+:root[data-theme="light"] .profile-card-title {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .profile-eyebrow {
+    color: #2563eb;
+}
+
+:root[data-theme="light"] .profile-hero-card,
+:root[data-theme="light"] .profile-card {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #dce4ef;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .profile-navigation {
+    background: #ffffff;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .profile-navigation button {
+    color: #475569;
+}
+
+:root[data-theme="light"] .profile-navigation button.active {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .profile-card-header {
+    border-color: #e2e8f0;
+}
+
+:root[data-theme="light"] .profile-back-button,
+:root[data-theme="light"] .profile-icon-button {
+    color: #475569;
+    background: #f1f5f9;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .profile-edit-button,
+:root[data-theme="light"] .profile-add-button {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+:root[data-theme="light"] .profile-field {
+    color: #334155;
+}
+
+:root[data-theme="light"] .profile-field input,
+:root[data-theme="light"] .profile-field textarea,
+:root[data-theme="light"] .profile-field select {
+    color: #17243a;
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .profile-field input::placeholder,
+:root[data-theme="light"] .profile-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+:root[data-theme="light"] .profile-save-button {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .profile-cancel-button {
+    color: #334155;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+/* Profile page Tailwind utility overrides */
+:root[data-theme="light"] .profile-page [class*="text-slate-100"],
+:root[data-theme="light"] .profile-page [class*="text-slate-200"] {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .profile-page [class*="text-slate-300"],
+:root[data-theme="light"] .profile-page [class*="text-slate-400"],
+:root[data-theme="light"] .profile-page [class*="text-slate-500"] {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .profile-page [class*="bg-slate-800"],
+:root[data-theme="light"] .profile-page [class*="bg-slate-900"] {
+    background-color: #f1f5fb;
+}
+
+:root[data-theme="light"] .profile-page [class*="border-slate-"] {
+    border-color: #dce4ef;
+}
