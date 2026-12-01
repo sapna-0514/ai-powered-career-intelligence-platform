@@ -1,10 +1,6 @@
 const fs = require("fs");
 const path = require("path");
 const User = require("../models/User");
-<<<<<<< HEAD
-=======
-const LoginSession = require("../models/LoginSession");
->>>>>>> 1faadc8 (My changes)
 const { loadModel, ownerFilter } = require("../utils/loadModel");
 const { STORAGE_DIR } = require("../middleware/certificateUpload");
 
@@ -95,33 +91,9 @@ exports.changePassword = async (req, res) => {
 
     const hash = await bcrypt.hash(newPassword, 10);
     // updateOne skips pre("save") hooks, so the hash is stored exactly once
-<<<<<<< HEAD
     await User.updateOne({ _id: check.user._id }, { $set: { password: hash } });
 
     res.json({ success: true, message: "Password changed" });
-=======
-    await User.updateOne(
-    { _id: check.user._id },
-    { $set: { password: hash } }
-);
-
-// Sign out other devices but preserve the current session.
-await LoginSession.updateMany(
-    {
-        userId: req.user.id,
-        _id: { $ne: req.user.sessionId },
-        revokedAt: null
-    },
-    {
-        $set: { revokedAt: new Date() }
-    }
-);
-
-res.json({
-    success: true,
-    message: "Password changed. Other devices have been signed out."
-});
->>>>>>> 1faadc8 (My changes)
   } catch (e) {
     console.error("Change password error:", e.message);
     res.status(500).json({ message: "Failed to change password" });
@@ -166,15 +138,7 @@ exports.deleteAccount = async (req, res) => {
       summary[label] = r.deletedCount;
     }
 
-<<<<<<< HEAD
     await User.deleteOne({ _id: userId });
-=======
-    // Remove all login sessions belonging to the deleted account.
-await LoginSession.deleteMany({ userId });
-
-// Delete the user last.
-await User.deleteOne({ _id: userId });
->>>>>>> 1faadc8 (My changes)
     console.log(`Account ${userId} deleted. Removed:`, JSON.stringify(summary));
 
     res.json({ success: true, message: "Account deleted" });
@@ -182,119 +146,4 @@ await User.deleteOne({ _id: userId });
     console.error("Delete account error:", e.message);
     res.status(500).json({ message: "Account deletion failed part-way. Please sign in again and retry." });
   }
-<<<<<<< HEAD
-=======
-};
-
-// GET /api/account/sessions
-exports.getSessions = async (req, res) => {
-    try {
-        const sessions = await LoginSession.find({
-            userId: req.user.id,
-            revokedAt: null,
-            expiresAt: { $gt: new Date() }
-        })
-            .select("deviceName createdAt lastActiveAt expiresAt")
-            .sort({ lastActiveAt: -1 })
-            .lean();
-
-        const result = sessions.map((session) => ({
-            ...session,
-            isCurrent: String(session._id) === String(req.user.sessionId)
-        }));
-
-        res.json({
-            success: true,
-            sessions: result
-        });
-    } catch (error) {
-        console.error("Get sessions error:", error.message);
-
-        res.status(500).json({
-            message: "Unable to load login sessions"
-        });
-    }
-};
-
-// DELETE /api/account/sessions/:sessionId
-exports.revokeSession = async (req, res) => {
-    try {
-        const { sessionId } = req.params;
-
-        const session = await LoginSession.findOne({
-            _id: sessionId,
-            userId: req.user.id,
-            revokedAt: null
-        });
-
-        if (!session) {
-            return res.status(404).json({
-                message: "Session not found or already signed out"
-            });
-        }
-
-        session.revokedAt = new Date();
-        await session.save();
-
-        res.json({
-            success: true,
-            message: "Device signed out successfully"
-        });
-    } catch (error) {
-        console.error("Revoke session error:", error.message);
-
-        res.status(500).json({
-            message: "Unable to sign out this device"
-        });
-    }
-};
-
-// POST /api/account/logout
-exports.logout = async (req, res) => {
-    try {
-        await LoginSession.updateOne(
-            {
-                _id: req.user.sessionId,
-                userId: req.user.id,
-                revokedAt: null
-            },
-            {
-                $set: { revokedAt: new Date() }
-            }
-        );
-
-        res.json({
-            success: true,
-            message: "Logged out successfully"
-        });
-    } catch (error) {
-        res.status(500).json({
-            message: "Unable to log out"
-        });
-    }
-};
-
-// POST /api/account/logout-all
-exports.logoutAll = async (req, res) => {
-    try {
-        await LoginSession.updateMany(
-            {
-                userId: req.user.id,
-                revokedAt: null
-            },
-            {
-                $set: { revokedAt: new Date() }
-            }
-        );
-
-        res.json({
-            success: true,
-            message: "All devices have been signed out"
-        });
-    } catch (error) {
-        res.status(500).json({
-            message: "Unable to sign out all devices"
-        });
-    }
->>>>>>> 1faadc8 (My changes)
 };
