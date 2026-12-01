@@ -24,6 +24,26 @@ const LOGIN_PATH = "/login";
 const errMsg = (e, fallback) => e?.response?.data?.message || fallback;
 const formatDate = (d) => (d ? new Date(d).toLocaleDateString(undefined, { dateStyle: "medium" }) : "");
 
+function getPasswordStrength(password) {
+    const checks = [
+        password.length >= 8,
+        /[A-Z]/.test(password),
+        /[a-z]/.test(password),
+        /[0-9]/.test(password),
+        /[^A-Za-z0-9]/.test(password)
+    ];
+
+    const score = checks.filter(Boolean).length;
+
+    return {
+        score,
+        label:
+            score <= 2 ? "Weak" :
+            score <= 4 ? "Medium" :
+            "Strong"
+    };
+}
+
 function syncStoredName(name) {
   try {
     const raw = localStorage.getItem(USER_KEY);
@@ -96,6 +116,27 @@ function AccountTab() {
     });
     const [savingPw, setSavingPw] = useState(false);
     const [pwError, setPwError] = useState("");
+    const [sessions, setSessions] = useState([]);
+const [loadingSessions, setLoadingSessions] = useState(true);
+const [revokingSession, setRevokingSession] = useState("");
+const [revokingAll, setRevokingAll] = useState(false);
+
+const loadSessions = useCallback(async () => {
+    setLoadingSessions(true);
+
+    try {
+        const response = await API.get("/account/sessions");
+        setSessions(response.data.sessions || []);
+    } catch (error) {
+        toast.error(errMsg(error, "Unable to load login sessions"));
+    } finally {
+        setLoadingSessions(false);
+    }
+}, []);
+
+useEffect(() => {
+    loadSessions();
+}, [loadSessions]);
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -377,6 +418,54 @@ function AccountTab() {
         }
     };
 
+    const handleRevokeSession = async (sessionId) => {
+    if (revokingSession) return;
+
+    setRevokingSession(sessionId);
+
+    try {
+        await API.delete(`/account/sessions/${sessionId}`);
+
+        setSessions((previous) =>
+            previous.filter(
+                (session) => session._id !== sessionId
+            )
+        );
+
+        toast.success("Device signed out successfully");
+    } catch (error) {
+        toast.error(errMsg(error, "Unable to sign out this device"));
+    } finally {
+        setRevokingSession("");
+    }
+};
+
+const handleLogoutAll = async () => {
+    if (revokingAll) return;
+
+    const confirmed = window.confirm(
+        "This will sign out your account from all devices, including this one. Continue?"
+    );
+
+    if (!confirmed) return;
+
+    setRevokingAll(true);
+
+    try {
+        await API.post("/account/logout-all");
+
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+
+        toast.success("You have been signed out from all devices");
+
+        window.location.replace(LOGIN_PATH);
+    } catch (error) {
+        toast.error(errMsg(error, "Unable to sign out all devices"));
+        setRevokingAll(false);
+    }
+};
+
     if (loading) {
         return (
             <div className="flex items-center justify-center gap-2 py-12 text-slate-400">
@@ -654,9 +743,60 @@ function AccountTab() {
                     </div>
                 </div>
 
+                {pw.next && (() => {
+    const strength = getPasswordStrength(pw.next);
+
+    const strengthColor =
+        strength.label === "Weak"
+            ? "bg-red-500"
+            : strength.label === "Medium"
+                ? "bg-yellow-500"
+                : "bg-emerald-500";
+
+    return (
+        <div className="space-y-2">
+            <div className="flex justify-between text-xs">
+                <span className="text-slate-400">
+                    Password strength
+                </span>
+
+                <span
+                    className={
+                        strength.label === "Weak"
+                            ? "text-red-400"
+                            : strength.label === "Medium"
+                                ? "text-yellow-400"
+                                : "text-emerald-400"
+                    }
+                >
+                    {strength.label}
+                </span>
+            </div>
+
+            <div className="flex gap-1">
+                {[1, 2, 3, 4, 5].map((item) => (
+                    <div
+                        key={item}
+                        className={`h-1.5 flex-1 rounded-full ${
+                            item <= strength.score
+                                ? strengthColor
+                                : "bg-slate-700"
+                        }`}
+                    />
+                ))}
+            </div>
+
+            <p className="text-xs text-slate-500">
+                Use at least 8 characters, uppercase and lowercase
+                letters, a number, and a special character.
+            </p>
+        </div>
+    );
+})()}
+
                 <p className="flex items-start gap-2 text-xs text-slate-500">
                     <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    Other devices stay signed in until their session expires.
+                    Other active devices will be signed out automatically when you change your password.
                 </p>
 
                 {pwError && <ErrorBox>{pwError}</ErrorBox>}
@@ -674,6 +814,104 @@ function AccountTab() {
                     Change password
                 </button>
             </form>
+            {/* Active login sessions */}
+<div className={`${cardCls} space-y-4`}>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 className="font-semibold text-slate-100">
+                Active login sessions
+            </h2>
+
+            <p className="mt-1 text-sm text-slate-400">
+                Review devices currently signed in to your account.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            onClick={loadSessions}
+            disabled={loadingSessions}
+            className="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 hover:bg-white/10 disabled:opacity-50"
+        >
+            {loadingSessions ? "Refreshing..." : "Refresh"}
+        </button>
+    </div>
+
+    {loadingSessions ? (
+        <p className="text-sm text-slate-400">
+            Loading sessions...
+        </p>
+    ) : sessions.length === 0 ? (
+        <p className="text-sm text-slate-400">
+            No active sessions found.
+        </p>
+    ) : (
+        <div className="space-y-3">
+            {sessions.map((session) => (
+                <div
+                    key={session._id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-slate-900/60 p-4"
+                >
+                    <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <p className="font-medium text-slate-100">
+                                {session.deviceName || "Unknown device"}
+                            </p>
+
+                            {session.isCurrent && (
+                                <span className="rounded-full bg-emerald-500/15 px-2 py-1 text-xs text-emerald-400">
+                                    This device
+                                </span>
+                            )}
+                        </div>
+
+                        <p className="mt-1 text-xs text-slate-400">
+                            Signed in:{" "}
+                            {formatDate(session.createdAt)}
+                        </p>
+
+                        <p className="mt-1 text-xs text-slate-500">
+                            Last active:{" "}
+                            {session.lastActiveAt
+                                ? new Date(session.lastActiveAt).toLocaleString()
+                                : "Unknown"}
+                        </p>
+                    </div>
+
+                    {!session.isCurrent && (
+                        <button
+                            type="button"
+                            onClick={() => handleRevokeSession(session._id)}
+                            disabled={Boolean(revokingSession)}
+                            className="rounded-lg border border-red-400/30 px-3 py-2 text-xs font-medium text-red-300 hover:bg-red-400/10 disabled:opacity-50"
+                        >
+                            {revokingSession === session._id
+                                ? "Signing out..."
+                                : "Sign out"}
+                        </button>
+                    )}
+                </div>
+            ))}
+        </div>
+    )}
+
+    <div className="border-t border-white/10 pt-4">
+        <button
+            type="button"
+            onClick={handleLogoutAll}
+            disabled={revokingAll || loadingSessions}
+            className="rounded-lg bg-red-500/80 px-4 py-2 text-sm font-medium text-white hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+            {revokingAll
+                ? "Signing out..."
+                : "Sign out from all devices"}
+        </button>
+
+        <p className="mt-2 text-xs text-slate-500">
+            This includes your current device. You will need to log in again.
+        </p>
+    </div>
+</div>
         </div>
     );
 }
