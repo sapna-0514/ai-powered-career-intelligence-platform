@@ -3097,8 +3097,9 @@ a {
     min-height: 100%;
   }
   body {
-    background-color: #020617; /* keep your existing dark colour */
-  }
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
 }
 
 
@@ -3429,4 +3430,687 @@ a {
 
 :root[data-theme="light"] .theme-toggle:hover {
     background: #edf2fa;
+}
+
+
+/* =========================================
+   CAREERCAST - GLOBAL THEME SYSTEM
+========================================= */
+
+/* Dark mode is the default */
+:root {
+    color-scheme: dark;
+
+    --bg-main: #071426;
+    --bg-sidebar: #09182c;
+    --bg-card: #10213a;
+    --bg-card-hover: #142945;
+    --border-color: rgba(148, 170, 205, 0.13);
+
+    --text-primary: #edf4ff;
+    --text-secondary: #91a5c2;
+
+    --blue: #397bff;
+    --cyan: #25c8e8;
+    --purple: #9060f5;
+}
+
+/* Light theme variables */
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg-main: #f4f7fc;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #edf2fa;
+    --border-color: #dce4ef;
+
+    --text-primary: #17243a;
+    --text-secondary: #64748b;
+
+    --blue: #2563eb;
+    --cyan: #0891b2;
+    --purple: #7c3aed;
+
+    color: var(--text-primary);
+    background: var(--bg-main);
+}
+
+/* Global page background and text */
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* Shared application layout */
+.ci-shell,
+.ci-content {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* Dashboard */
+:root[data-theme="light"] .dashboard-main {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+:root[data-theme="light"] .dashboard-topbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border-color);
+}
+
+:root[data-theme="light"] .dashboard-sidebar,
+:root[data-theme="light"] .dashboard-panel,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .tool-card {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Shared sidebar */
+:root[data-theme="light"] .ci-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+    border-right-color: var(--border-color);
+}
+
+:root[data-theme="light"] .ci-brand-text h1 {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ci-brand-text p {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ci-link {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ci-link:hover {
+    background: #e8eef9;
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ci-link.active {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .ci-collapse {
+    background: #ffffff;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+/* Theme toggle */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-1px);
+}
+
+:root[data-theme="light"] .theme-toggle {
+    background: #ffffff;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .theme-toggle:hover {
+    background: #edf2fa;
+}
+
+/* Settings page */
+:root[data-theme="light"] .settings-page {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+:root[data-theme="light"] .settings-page [class*="bg-white/5"],
+:root[data-theme="light"] .settings-page [class*="bg-white\\/5"] {
+    background: #ffffff;
+    border-color: var(--border-color);
+}
+
+:root[data-theme="light"] .settings-page [class*="bg-slate-900"],
+:root[data-theme="light"] .settings-page [class*="bg-slate-800"],
+:root[data-theme="light"] .settings-page [class*="bg-slate-700"] {
+    background: #f1f5fb;
+}
+
+:root[data-theme="light"] .settings-page [class*="text-slate-100"],
+:root[data-theme="light"] .settings-page [class*="text-slate-200"] {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .settings-page [class*="text-slate-300"],
+:root[data-theme="light"] .settings-page [class*="text-slate-400"],
+:root[data-theme="light"] .settings-page [class*="text-slate-500"] {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .settings-page input,
+:root[data-theme="light"] .settings-page textarea,
+:root[data-theme="light"] .settings-page select {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .settings-page input::placeholder,
+:root[data-theme="light"] .settings-page textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Notification panel */
+:root[data-theme="light"] .notif-panel,
+:root[data-theme="light"] .notif-dropdown,
+:root[data-theme="light"] .notif-content {
+    background: #ffffff;
+    color: #17243a;
+    border-color: var(--border-color);
+}
+
+/* General form controls */
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
+    color-scheme: light;
+}
+
+/* Smooth theme transition */
+body,
+.ci-shell,
+.ci-sidebar,
+.ci-content,
+.dashboard-main,
+.dashboard-topbar,
+.dashboard-panel,
+.stat-card,
+.tool-card {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* =========================================
+   HELP & SUPPORT - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .help-support-page {
+    background: #f4f7fc;
+    color: #17243a;
+}
+
+/* Main heading and descriptions */
+:root[data-theme="light"] .help-support-page h1 {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .help-support-page > div > header p {
+    color: #64748b;
+}
+
+/* Override dark Tailwind text colors */
+:root[data-theme="light"] .help-support-page [class*="text-slate-100"],
+:root[data-theme="light"] .help-support-page [class*="text-slate-200"] {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .help-support-page [class*="text-slate-300"] {
+    color: #334155;
+}
+
+:root[data-theme="light"] .help-support-page [class*="text-slate-400"],
+:root[data-theme="light"] .help-support-page [class*="text-slate-500"] {
+    color: #64748b;
+}
+
+/* Search input */
+:root[data-theme="light"] .help-support-page input {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .help-support-page input::placeholder {
+    color: #94a3b8;
+}
+
+:root[data-theme="light"] .help-support-page input:focus {
+    border-color: #6366f1;
+}
+
+/* Inactive category filters */
+:root[data-theme="light"] .help-support-page button[class*="border-white/10"] {
+    background: #ffffff;
+    color: #475569;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .help-support-page button[class*="border-white/10"]:hover {
+    background: #edf2fa;
+    color: #17243a;
+}
+
+/* FAQ question cards */
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl {
+    background: #ffffff;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl > button {
+    background: #ffffff;
+    color: #17243a;
+}
+
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl > button:hover {
+    background: #f1f5fb;
+}
+
+/* FAQ category label */
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl > button span span:first-child {
+    color: #4f46e5;
+}
+
+/* FAQ question text */
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl > button span span:last-child {
+    color: #17243a;
+}
+
+/* FAQ expanded answer */
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl > p {
+    background: #f8fafc;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+/* FAQ arrows */
+:root[data-theme="light"] .help-support-page .overflow-hidden.rounded-xl svg {
+    color: #64748b;
+}
+
+/* General cards */
+:root[data-theme="light"] .help-support-page .rounded-xl.border {
+    background-color: #ffffff;
+    border-color: #dce4ef;
+}
+
+/* Contact form and ticket input fields */
+:root[data-theme="light"] .help-support-page textarea,
+:root[data-theme="light"] .help-support-page select {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .help-support-page option {
+    background: #ffffff;
+    color: #17243a;
+}
+
+/* Progress cards and ticket messages */
+:root[data-theme="light"] .help-support-page [class*="bg-slate-900"] {
+    background: #f1f5fb;
+}
+
+/* Inactive top navigation tabs */
+:root[data-theme="light"] .help-support-page button[class*="bg-white/5"] {
+    background: #ffffff;
+    color: #475569;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .help-support-page button[class*="bg-white/5"]:hover {
+    background: #edf2fa;
+}
+
+/* Keep active indigo tabs and buttons readable */
+:root[data-theme="light"] .help-support-page button[class*="bg-indigo-500"] {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+/* Search icon */
+:root[data-theme="light"] .help-support-page .pointer-events-none {
+    color: #64748b;
+}
+
+/* =========================================
+   DASHBOARD WELCOME BANNER - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .welcome-banner .welcome-content h2 {
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .welcome-banner .welcome-content h3 {
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .welcome-banner .welcome-content h3 span {
+    color: #7dd3fc !important;
+}
+
+:root[data-theme="light"] .welcome-banner .welcome-content p {
+    color: #dbeafe !important;
+}
+
+:root[data-theme="light"] .welcome-banner .welcome-label {
+    color: #bfdbfe !important;
+}
+
+/* Dashboard breadcrumb - Light Theme */
+:root[data-theme="light"] .dashboard-topbar .breadcrumb,
+:root[data-theme="light"] .dashboard-topbar .breadcrumb span,
+:root[data-theme="light"] .dashboard-topbar .breadcrumb strong,
+:root[data-theme="light"] .dashboard-topbar .breadcrumb .breadcrumb-divider {
+    color: #17243a !important;
+}
+
+
+/* =========================================
+   SKILL ANALYSIS - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 {
+    color: #17243a;
+}
+
+/* Main headings and content */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 h1,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 h2,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 h3,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 strong,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .font-semibold,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .font-medium {
+    color: #17243a;
+}
+
+/* Secondary text */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .text-slate-100,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .text-slate-300,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .text-slate-400,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .text-slate-500 {
+    color: #526178 !important;
+}
+
+/* Cards and sections */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .rounded-xl.border {
+    background: #ffffff;
+    border-color: #dce4ef;
+    color: #17243a;
+}
+
+/* Career dropdown */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 select {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 select option {
+    background: #ffffff;
+    color: #17243a;
+}
+
+/* Readiness score inner circle */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .bg-slate-900 {
+    background: #f1f5f9;
+    color: #17243a;
+}
+
+/* Priority list */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 li.bg-white\/5 {
+    background: #f1f5f9;
+}
+
+/* Skill progress background */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .bg-white\/10 {
+    background: #e2e8f0;
+}
+
+/* FAQ-style information and warning panels */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .bg-indigo-500\/10 {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+/* Radar chart labels */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .recharts-polar-angle-axis-tick text {
+    fill: #334155 !important;
+}
+
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .recharts-polar-radius-axis-tick text {
+    fill: #64748b !important;
+}
+
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .recharts-legend-item-text {
+    color: #334155 !important;
+}
+
+/* Radar chart tooltip */
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .recharts-tooltip-wrapper .recharts-default-tooltip {
+    background: #ffffff !important;
+    border: 1px solid #dce4ef !important;
+    color: #17243a !important;
+}
+
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .recharts-tooltip-item,
+:root[data-theme="light"] .min-h-screen.p-6.md\:p-8 .recharts-tooltip-label {
+    color: #17243a !important;
+}
+
+
+/* =========================================
+   INTERVIEW PREPARATION - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .interview-preparation-page {
+    color: #17243a !important;
+}
+
+/* Main headings and white text */
+:root[data-theme="light"] .interview-preparation-page [class~="text-white"]:not([class*="bg-indigo-"]) {
+    color: #17243a !important;
+}
+
+/* Secondary text */
+:root[data-theme="light"] .interview-preparation-page [class~="text-slate-100"],
+:root[data-theme="light"] .interview-preparation-page [class~="text-slate-200"],
+:root[data-theme="light"] .interview-preparation-page [class~="text-slate-300"] {
+    color: #334155 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page [class~="text-slate-400"],
+:root[data-theme="light"] .interview-preparation-page [class~="text-slate-500"] {
+    color: #64748b !important;
+}
+
+/* Indigo labels, active tabs and links */
+:root[data-theme="light"] .interview-preparation-page [class~="text-indigo-300"],
+:root[data-theme="light"] .interview-preparation-page [class~="text-indigo-400"] {
+    color: #4338ca !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page [class~="text-cyan-300"] {
+    color: #0e7490 !important;
+}
+
+/* Main career banner */
+:root[data-theme="light"] .interview-preparation-page > .relative.overflow-hidden {
+    background-image: linear-gradient(
+        110deg,
+        #e8eaff 0%,
+        #eef2ff 48%,
+        #e0f2fe 100%
+    ) !important;
+    border-color: #d5def0 !important;
+    box-shadow: 0 8px 24px rgba(30, 41, 59, 0.08) !important;
+}
+
+/* Readiness progress panel inside banner */
+:root[data-theme="light"] .interview-preparation-page > .relative.overflow-hidden .bg-slate-900\/70 {
+    background: #ffffff !important;
+    border-color: #dbe3f0 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page > .relative.overflow-hidden .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+
+/* General cards and panels */
+:root[data-theme="light"] .interview-preparation-page [class*="bg-slate-900"],
+:root[data-theme="light"] .interview-preparation-page [class*="bg-slate-950"] {
+    background-color: #ffffff !important;
+}
+
+/* Question cards and learning cards */
+:root[data-theme="light"] .interview-preparation-page [class*="border-white/"] {
+    border-color: #dce4ef !important;
+}
+
+/* Statistics cards */
+:root[data-theme="light"] .interview-preparation-page .grid > div.rounded-xl {
+    background: #ffffff !important;
+    border-color: #dce4ef !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Search input */
+:root[data-theme="light"] .interview-preparation-page input {
+    background: #ffffff !important;
+    color: #17243a !important;
+    border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page input::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Dropdowns */
+:root[data-theme="light"] .interview-preparation-page select {
+    background-color: #ffffff !important;
+    color: #17243a !important;
+    border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page select option {
+    background: #ffffff !important;
+    color: #17243a !important;
+}
+
+/* Filter panel */
+:root[data-theme="light"] .interview-preparation-page .rounded-2xl.border.bg-slate-900\/60 {
+    background: #ffffff !important;
+    border-color: #dce4ef !important;
+}
+
+/* Inactive category buttons and small tags */
+:root[data-theme="light"] .interview-preparation-page [class*="bg-white/"] {
+    background-color: #f1f5f9 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page button[class*="text-slate-"] {
+    color: #475569 !important;
+}
+
+/* Keep selected category and primary action buttons readable */
+:root[data-theme="light"] .interview-preparation-page button[class*="bg-indigo-"] {
+    color: #ffffff !important;
+}
+
+/* Tabs */
+:root[data-theme="light"] .interview-preparation-page button[class*="border-b-2"] {
+    border-bottom-color: transparent;
+}
+
+:root[data-theme="light"] .interview-preparation-page button.border-indigo-400 {
+    color: #4338ca !important;
+    border-bottom-color: #4f46e5 !important;
+    background-color: #eef2ff !important;
+}
+
+/* Expanded answer section */
+:root[data-theme="light"] .interview-preparation-page .bg-slate-950\/60 {
+    background: #f8fafc !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page .bg-indigo-950\/20 {
+    background: #eef2ff !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page .bg-rose-950\/20 {
+    background: #fff1f2 !important;
+}
+
+/* Question and learning content */
+:root[data-theme="light"] .interview-preparation-page [class*="bg-slate-900/"] {
+    background-color: #ffffff !important;
+}
+
+/* Progress tracks */
+:root[data-theme="light"] .interview-preparation-page .bg-slate-800 {
+    background-color: #e2e8f0 !important;
+}
+
+/* Divider lines */
+:root[data-theme="light"] .interview-preparation-page [class*="border-white/"] {
+    border-color: #e2e8f0 !important;
+}
+
+/* Refresh and secondary buttons */
+:root[data-theme="light"] .interview-preparation-page button[class*="border-white/"] {
+    border-color: #cbd5e1 !important;
+}
+
+/* Guidance cards and analytics cards */
+:root[data-theme="light"] .interview-preparation-page .rounded-2xl {
+    border-color: #dce4ef;
+}
+
+/* Track and analytics text */
+:root[data-theme="light"] .interview-preparation-page [class*="text-indigo-200"] {
+    color: #4338ca !important;
+}
+
+/* Keep colored status badges distinct */
+:root[data-theme="light"] .interview-preparation-page [class*="text-emerald-300"],
+:root[data-theme="light"] .interview-preparation-page [class*="text-emerald-400"] {
+    color: #047857 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page [class*="text-amber-300"],
+:root[data-theme="light"] .interview-preparation-page [class*="text-amber-200"] {
+    color: #b45309 !important;
+}
+
+:root[data-theme="light"] .interview-preparation-page [class*="text-rose-300"],
+:root[data-theme="light"] .interview-preparation-page [class*="text-rose-200"] {
+    color: #be123c !important;
+}
+
+/* Loading text */
+:root[data-theme="light"] .interview-preparation-page {
+    color-scheme: light;
 }
