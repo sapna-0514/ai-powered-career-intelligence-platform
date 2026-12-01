@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 import {
     BrainCircuit,
     FileText,
@@ -23,7 +24,8 @@ import {
     ClipboardCheck,
     MessageSquare,
     Award,
-    CalendarClock
+    CalendarClock,
+    Sun, Moon
 } from "lucide-react";
 
 import API from "../services/api";
@@ -31,13 +33,14 @@ import NotificationPanel from "../components/NotificationPanel";
 
 function Dashboard() {
     const navigate = useNavigate();
-
+    const { theme, toggleTheme } = useTheme();
     const [user, setUser] = useState(null);
     const [profile, setProfile] = useState(null);
     const [latestResume, setLatestResume] = useState(null);
     const [completedResumeCount, setCompletedResumeCount] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    
 
     useEffect(() => {
         let isMounted = true;
@@ -277,6 +280,15 @@ function Dashboard() {
                                 disabled
                             />
                         </div>
+                        <button
+    type="button"
+    className="theme-toggle"
+    onClick={toggleTheme}
+    aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+    title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+>
+    {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+</button>
 
                         <NotificationPanel />
 
