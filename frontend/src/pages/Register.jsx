@@ -414,11 +414,11 @@ function Register() {
                                         id="register-password"
                                         type={showPassword ? "text" : "password"}
                                         name="password"
-                                        placeholder="Create a password (min. 6 characters)"
+                                        placeholder="Create a password (min. 8 characters)"
                                         value={formData.password}
                                         onChange={handleChange}
                                         autoComplete="new-password"
-                                        minLength={6}
+                                        minLength={8}
                                         required
                                     />
 
