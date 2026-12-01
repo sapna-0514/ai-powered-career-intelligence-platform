@@ -25,11 +25,13 @@ import Certificates from "./pages/Certificates";
 import PlacementDrives from "./pages/PlacementDrives";
 import HelpSupport from "./pages/HelpSupport";
 import Settings from "./pages/Settings";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import { navigationItems } from "./config/navigation";
 
 function App() {
     return (
+        <ThemeProvider>
         <BrowserRouter>
             <Toaster
                 position="top-right"
@@ -128,7 +130,9 @@ function App() {
                     element={<Navigate to="/dashboard" replace />}
                 />
             </Routes>
+        
         </BrowserRouter>
+        </ThemeProvider>
     );
 }
 
