@@ -17,3 +17,296 @@
   width: 100%;
   max-width: 100%;
 }
+
+
+/* =========================================
+   RESUME ANALYZER - LIGHT THEME
+========================================= */
+
+:root[data-theme="light"] .ra-layout {
+    --ra-bg: #f4f7fc;
+    --ra-panel: #ffffff;
+    --ra-panel2: #f1f5fb;
+    --ra-line: #dce4ef;
+    --ra-muted: #64748b;
+    --ra-text: #17243a;
+
+    background: var(--ra-bg);
+    color: var(--ra-text);
+}
+
+/* Sidebar */
+:root[data-theme="light"] .ra-sidebar {
+    background: #ffffff;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ra-brand h1,
+:root[data-theme="light"] .ra-brand h1 span {
+    color: #2563eb;
+}
+
+:root[data-theme="light"] .ra-brand p,
+:root[data-theme="light"] .ra-sidebar-label {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-nav-link {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-nav-link.active {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .ra-sidebar-promo {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+
+:root[data-theme="light"] .ra-sidebar-promo h3,
+:root[data-theme="light"] .ra-sidebar-promo p {
+    color: #334155;
+}
+
+:root[data-theme="light"] .ra-logout {
+    color: #475569;
+}
+
+/* Main header */
+:root[data-theme="light"] .ra-topbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ra-breadcrumb,
+:root[data-theme="light"] .ra-breadcrumb strong {
+    color: #334155;
+}
+
+:root[data-theme="light"] .ra-search {
+    background: #f8fafc;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .ra-search input {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-notification {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-user strong {
+    color: #17243a;
+}
+
+/* Upload and file panels */
+:root[data-theme="light"] .ra-upload-box,
+:root[data-theme="light"] .ra-file-card,
+:root[data-theme="light"] .ra-panel,
+:root[data-theme="light"] .ra-history-panel {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ra-upload-box h3,
+:root[data-theme="light"] .ra-file-details h3,
+:root[data-theme="light"] .ra-no-file h3 {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-upload-box p,
+:root[data-theme="light"] .ra-file-details > p,
+:root[data-theme="light"] .ra-no-file p {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-file-preview {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+:root[data-theme="light"] .ra-file-actions button,
+:root[data-theme="light"] .ra-outline-button,
+:root[data-theme="light"] .ra-text-download {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+/* Hero banner */
+:root[data-theme="light"] .ra-hero {
+    background: linear-gradient(110deg, #e8f1ff, #eef2ff);
+    border-color: #c7d9f8;
+}
+
+:root[data-theme="light"] .ra-hero-copy h1 {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-hero-copy p {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-format-card {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .ra-format-card small {
+    color: #64748b;
+}
+
+/* Section navigation */
+:root[data-theme="light"] .ra-section-nav {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ra-section-nav button {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-section-nav button.active {
+    color: #ffffff;
+}
+
+/* Panel headings and text */
+:root[data-theme="light"] .ra-panel-heading h3,
+:root[data-theme="light"] .ra-section-title h2,
+:root[data-theme="light"] .ra-list-heading {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-panel-heading small,
+:root[data-theme="light"] .ra-section-description,
+:root[data-theme="light"] .ra-muted,
+:root[data-theme="light"] .ra-generated-note,
+:root[data-theme="light"] .ra-score-disclaimer {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-info-line span,
+:root[data-theme="light"] .ra-info-line em {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-info-line strong {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-summary-text,
+:root[data-theme="light"] .ra-simple-list > div,
+:root[data-theme="light"] .ra-raw-text pre {
+    background: #f1f5fb;
+    color: #334155;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ra-simple-list p,
+:root[data-theme="light"] .ra-extras-panel ul,
+:root[data-theme="light"] .ra-timeline-item p {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-skill-group h4,
+:root[data-theme="light"] .ra-extras-panel h4,
+:root[data-theme="light"] .ra-timeline-item strong {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-timeline-item b,
+:root[data-theme="light"] .ra-timeline-item small {
+    color: #64748b;
+}
+
+/* Charts and metrics */
+:root[data-theme="light"] .ra-donut:before {
+    background: #ffffff;
+}
+
+:root[data-theme="light"] .ra-donut span {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-chart-legend > div {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-chart-legend strong {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-metric {
+    background: #eff6ff;
+    border-color: #dbeafe;
+}
+
+:root[data-theme="light"] .ra-metric strong {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-metric span {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-score-circle {
+    box-shadow: inset 0 0 0 7px #dbeafe;
+}
+
+:root[data-theme="light"] .ra-score-circle span {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-score-breakdown > div {
+    color: #475569;
+}
+
+:root[data-theme="light"] .ra-score-breakdown > div > div {
+    background: #dce4ef;
+}
+
+/* History */
+:root[data-theme="light"] .ra-history-toggle {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-history-toggle small {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+:root[data-theme="light"] .ra-history-item {
+    color: #2563eb;
+    border-color: #dce4ef;
+}
+
+:root[data-theme="light"] .ra-history-item strong {
+    color: #17243a;
+}
+
+:root[data-theme="light"] .ra-history-item small {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .ra-history-item button {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+:root[data-theme="light"] .ra-footer,
+:root[data-theme="light"] .ra-result-meta {
+    color: #64748b;
+}
+
+/* Mobile menu */
+:root[data-theme="light"] .ra-mobile-menu,
+:root[data-theme="light"] .ra-mobile-close {
+    color: #334155;
+}
