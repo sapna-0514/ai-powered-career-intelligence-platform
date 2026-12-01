@@ -9,7 +9,6 @@ import {
     Route,
     Scale,
     ChartLine,
-    Search,
     ArrowUpRight,
     ArrowRight,
     GraduationCap,
@@ -271,15 +270,7 @@ function Dashboard() {
                     </div>
 
                     <div className="topbar-right">
-                        <div className="topbar-search">
-                            <Search size={18} />
-                            <input
-                                type="text"
-                                placeholder="Search your dashboard..."
-                                aria-label="Search dashboard"
-                                disabled
-                            />
-                        </div>
+                        
                         <button
     type="button"
     className="theme-toggle"
