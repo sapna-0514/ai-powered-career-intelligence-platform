@@ -457,7 +457,7 @@ function InterviewPreparation() {
   }
 
   return (
-    <div className="min-h-screen p-4 md:p-8 text-slate-100 space-y-6 max-w-7xl mx-auto">
+    <div className="interview-preparation-page min-h-screen p-4 md:p-8 text-slate-100 space-y-6 max-w-7xl mx-auto">
       {/* ================= HEADER & CAREER SELECTOR ================= */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b border-white/10 pb-6">
         <div>
