@@ -31,6 +31,7 @@ import {
   X,
 } from "lucide-react";
 import API from "../services/api";
+import PracticeQuiz from "../components/interview/PracticeQuiz";
 
 const CATEGORIES = [
   "All",
@@ -57,7 +58,7 @@ const getQuestionKey = (question, index) => {
 
 function InterviewPreparation() {
   // Navigation / Tab state
-  const [activeTab, setActiveTab] = useState("questions"); // "questions" | "tracks" | "tips" | "analytics"
+  const [activeTab, setActiveTab] = useState("practice"); // "practice" | "questions" | "tracks" | "tips" | "analytics"
 
   // Career state
   const [careers, setCareers] = useState([]);
@@ -576,6 +577,7 @@ function InterviewPreparation() {
       {/* ================= TAB NAVIGATION ================= */}
       <div className="flex border-b border-white/10 gap-2 overflow-x-auto pb-1">
         {[
+          { id: "practice", label: "Practice Quiz", icon: PlayCircle },
           { id: "questions", label: "Question Bank", icon: MessageCircle, count: filteredQuestions.length },
           { id: "tracks", label: "Learning Tracks", icon: BookOpen, count: tracks.length },
           { id: "tips", label: "Preparation Masterclass", icon: Lightbulb },
@@ -612,6 +614,8 @@ function InterviewPreparation() {
       </div>
 
       {/* ================= TAB CONTENT ================= */}
+
+      {activeTab === "practice" && <PracticeQuiz />}
 
       {/* ----------------- TAB 1: QUESTION BANK ----------------- */}
       {activeTab === "questions" && (
