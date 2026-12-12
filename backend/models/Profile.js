@@ -12,11 +12,19 @@ const profileSchema = new mongoose.Schema({
 
     // Personal Information
     personalInfo: {
-        fullName: String,
-        email: String,
-        phone: String,
-        location: String,
-        headline: String
+    fullName: String,
+    email: String,
+    phone: String,
+    location: String,
+    headline: String,
+    profilePicture: {
+        type: String,
+        default: ""
+    },
+    profilePicturePublicId: {
+        type: String,
+        default: ""
+    }
     },
 
     // Education

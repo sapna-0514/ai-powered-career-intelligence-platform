@@ -152,7 +152,7 @@ function Register() {
 
                     <div className="login-brand-text">
                         <h1>
-                            <span>Career</span>Cast
+                            <span>Career</span>Inifinity
                         </h1>
 
                         <p>AI Career Intelligence</p>
@@ -328,7 +328,7 @@ function Register() {
                             <h2>Create Your Account</h2>
 
                             <p>
-                                Join CareerCast and start your career journey
+                                Join CareerInifinity and start your career journey
                             </p>
 
                         </div>
@@ -414,11 +414,11 @@ function Register() {
                                         id="register-password"
                                         type={showPassword ? "text" : "password"}
                                         name="password"
-                                        placeholder="Create a password (min. 6 characters)"
+                                        placeholder="Create a password (min. 8 characters)"
                                         value={formData.password}
                                         onChange={handleChange}
                                         autoComplete="new-password"
-                                        minLength={6}
+                                        minLength={8}
                                         required
                                     />
 
@@ -576,7 +576,7 @@ function Register() {
 
             <footer className="login-footer" id="contact">
 
-                <p>© 2026 CareerCast. All rights reserved.</p>
+                <p>© 2026 CareerInifinity. All rights reserved.</p>
 
                 <p>Empowering Careers with Artificial Intelligence.</p>
 

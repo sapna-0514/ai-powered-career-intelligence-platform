@@ -1,8 +1,28 @@
-const c = (title, category, description, demand, skills) => ({
-    title, category, description, demand,
-    experienceLevel: "Entry Level",
-    requiredSkills: skills.map(([name, requiredLevel]) => ({ name, requiredLevel }))
-});
+const { careerDataMap, generalPlacementTips, sharedGeneralQuestions } = require("./careerPreparationData");
+
+const c = (title, category, description, demand, skills) => {
+    const prep = careerDataMap[title] || {
+        overview: `${title} interview preparation covering core technical concepts, problem-solving, and career guidance.`,
+        tips: generalPlacementTips,
+        generalQuestions: sharedGeneralQuestions,
+        tracks: []
+    };
+
+    return {
+        title,
+        category,
+        description,
+        demand,
+        experienceLevel: "Entry Level",
+        requiredSkills: skills.map(([name, requiredLevel]) => ({ name, requiredLevel })),
+        tracks: prep.tracks || [],
+        interviewPreparation: {
+            overview: prep.overview || "",
+            generalQuestions: prep.generalQuestions || sharedGeneralQuestions,
+            tips: prep.tips || generalPlacementTips
+        }
+    };
+};
 
 module.exports = [
     c("Full Stack Developer", "Software Development",

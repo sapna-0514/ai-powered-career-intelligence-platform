@@ -1,12 +1,15 @@
+
+require("dotenv").config();
+
 const dns = require("node:dns");
 const path = require("path");
 const express = require("express");
 const cors = require("cors");
+
 require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 
 const connectDB = require("./config/db");
 
-// Optional custom DNS servers (set DNS_SERVERS in .env, comma-separated)
 if (process.env.DNS_SERVERS) {
     dns.setServers(process.env.DNS_SERVERS.split(","));
 }
@@ -18,7 +21,7 @@ app.use(express.json());
 
 app.get("/", (req, res) => {
     res.json({
-        message: "CareerCast API is running!"
+        message: "CareerInfinity API is running!"
     });
 });
 
@@ -35,6 +38,7 @@ app.use("/api/certificates", require("./routes/certificateRoutes"));
 app.use("/api/drives", require("./routes/driveRoutes"));
 app.use("/api/support", require("./routes/supportRoutes"));
 app.use("/api/account", require("./routes/accountRoutes"));
+app.use("/api/upload", require("./routes/uploadRoutes"));
 
 const PORT = process.env.PORT || 5000;
 
