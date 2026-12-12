@@ -29,6 +29,22 @@ async function autoSeedDefaults() {
             await InterviewQuestion.bulkWrite(ops);
             console.log(`Auto-seeded ${questions.length} default interview questions.`);
         }
+
+        const PlacementDrive = require("../models/PlacementDrive");
+        const driveCount = await PlacementDrive.countDocuments();
+        if (driveCount === 0) {
+            const { buildDrives } = require("../data/placementDrives");
+            const drives = buildDrives();
+            const driveOps = drives.map((d) => ({
+                updateOne: {
+                    filter: { company: d.company, role: d.role },
+                    update: { $set: d },
+                    upsert: true,
+                },
+            }));
+            await PlacementDrive.bulkWrite(driveOps);
+            console.log(`Auto-seeded ${drives.length} default placement drives.`);
+        }
     } catch (seedErr) {
         console.warn("Auto-seeding check warning:", seedErr.message);
     }

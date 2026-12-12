@@ -60,6 +60,21 @@ describe("NotificationPanel", () => {
     const viewAllBtn = screen.getByText(/View all notifications/i);
     expect(viewAllBtn).toBeDefined();
   });
+
+  it("styles upcoming drives in green and expired drives in red and filters them", () => {
+    renderPanel();
+    fireEvent.click(screen.getByTitle("Notifications"));
+
+    const upcomingCard = screen.getByText(/Upcoming Drive: Zephyr Systems/i).closest(".notif-item");
+    const expiredCard = screen.getByText(/Expired Drive: Cobaltway Solutions/i).closest(".notif-item");
+
+    expect(upcomingCard?.className).toContain("notif-tone-upcoming");
+    expect(expiredCard?.className).toContain("notif-tone-expired");
+
+    fireEvent.click(screen.getByRole("button", { name: /Expired \(/i }));
+    expect(screen.queryByText(/Upcoming Drive: Zephyr Systems/i)).toBeNull();
+    expect(screen.getByText(/Expired Drive: Cobaltway Solutions/i)).toBeDefined();
+  });
 });
 
 describe("Notifications Page", () => {
@@ -103,6 +118,24 @@ describe("Notifications Page", () => {
     fireEvent.click(testAlertBtn);
 
     const cards = screen.getAllByRole("heading", { level: 3 });
-    expect(cards.length).toBeGreaterThan(5);
+    expect(cards.length).toBeGreaterThan(8);
+  });
+
+  it("highlights upcoming drives in green and expired drives in red and supports type filtering", () => {
+    renderPage();
+
+    const upcomingCard = screen.getByText(/Upcoming Drive: Zephyr Systems/i).closest(".notif-card");
+    const expiredCard = screen.getByText(/Expired Drive: Cobaltway Solutions/i).closest(".notif-card");
+
+    expect(upcomingCard?.className).toContain("notif-card-tone-upcoming");
+    expect(expiredCard?.className).toContain("notif-card-tone-expired");
+
+    fireEvent.click(screen.getByRole("button", { name: /Upcoming Drives/i }));
+    expect(screen.getByText(/Upcoming Drive: Zephyr Systems/i)).toBeDefined();
+    expect(screen.queryByText(/Expired Drive: Cobaltway Solutions/i)).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Expired$/i }));
+    expect(screen.getByText(/Expired Drive: Cobaltway Solutions/i)).toBeDefined();
+    expect(screen.queryByText(/Upcoming Drive: Zephyr Systems/i)).toBeNull();
   });
 });

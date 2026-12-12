@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { BrainCircuit, ChevronLeft, LogOut, X } from "lucide-react";
 import { navigationItems } from "../config/navigation";
+import { loadNotifications } from "../utils/notifications";
 import "./Sidebar.css";
 
 const COLLAPSE_KEY = "ci_sidebar_collapsed";
@@ -12,31 +13,14 @@ function Sidebar() {
         () => localStorage.getItem(COLLAPSE_KEY) === "true"
     );
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [unreadNotifs, setUnreadNotifs] = useState(() => {
-        try {
-            const raw = localStorage.getItem("ci_notifications");
-            if (raw) {
-                const list = JSON.parse(raw);
-                if (Array.isArray(list)) return list.filter((n) => !n.read).length;
-            }
-        } catch {
-            /* ignore */
-        }
-        return 3;
-    });
+    const [unreadNotifs, setUnreadNotifs] = useState(
+        () => loadNotifications().filter((n) => !n.read).length
+    );
 
     // Sync notification badge count
     useEffect(() => {
         const update = () => {
-            try {
-                const raw = localStorage.getItem("ci_notifications");
-                if (raw) {
-                    const list = JSON.parse(raw);
-                    if (Array.isArray(list)) setUnreadNotifs(list.filter((n) => !n.read).length);
-                }
-            } catch {
-                /* ignore */
-            }
+            setUnreadNotifs(loadNotifications().filter((n) => !n.read).length);
         };
         window.addEventListener("ci:notifications-updated", update);
         window.addEventListener("storage", update);
